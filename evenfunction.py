@@ -127,7 +127,7 @@ def train(model, f, n_epochs = 1000, lr = 0.001):
     return model, x_test, y_test
 
 # Train and validate model
-f = cos_fn # CHANGE THIS TO TEST OTHER FUNCTIONS
+f = poly_even_fn # CHANGE THIS TO TEST OTHER FUNCTIONS
 hidden = [64, 64, 64]
 
 base_trained, base_x_test, base_y_test = train(baseNN(hidden), f)
@@ -152,8 +152,8 @@ plt.scatter(x_test, even_preds, s=3, label = 'even NN')
 plt.plot(x_test, y_test, label ='cos(x)')
 plt.xlabel('x')
 plt.ylabel('y')
-plt.title('cos(x)')
+plt.title('x^4-3x^2+2')
 plt.legend()
-plt.savefig('cosx.png')
-plt.show()
+plt.savefig('evenpoly.png')
+#plt.show()
 
