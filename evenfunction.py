@@ -124,14 +124,14 @@ def train(model, f, n_epochs = 1000, lr = 0.001):
             train_losses.append(train_loss.item())
             val_losses.append(valid_loss.item())
 
-    return model, x_test, y_test
+    return model, x_test, y_test, train_losses, val_losses
 
 # Train and validate model
 f = poly_even_fn # CHANGE THIS TO TEST OTHER FUNCTIONS
 hidden = [64, 64, 64]
 
-base_trained, base_x_test, base_y_test = train(baseNN(hidden), f)
-even_trained, even_x_test, even_y_test = train(evenNN(hidden), f)
+base_trained, base_x_test, base_y_test, base_train_losses, base_val_losses = train(baseNN(hidden), f)
+even_trained, even_x_test, even_y_test, even_train_losses, even_val_losses = train(evenNN(hidden), f)
 
 #print(base_y_test)
 #print(even_y_test)
